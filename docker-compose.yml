@@ -1,0 +1,110 @@
+version: '3.8'
+
+services:
+  # MySQL数据库服务
+  mysql:
+    image: mysql:8.0
+    container_name: sky-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: '@JJ193495.x'
+      MYSQL_DATABASE: sky_take_out
+      TZ: Asia/Shanghai
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./sky.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./mysql-conf:/etc/mysql/conf.d
+    networks:
+      - sky-network
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci --max_connections=200 --max_allowed_packet=64M --lower_case_table_names=1
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p@JJ193495.x"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Redis缓存服务
+  redis:
+    image: redis:6-alpine
+    container_name: sky-redis
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+      - ./redis.conf:/usr/local/etc/redis/redis.conf
+    networks:
+      - sky-network
+    command: redis-server /usr/local/etc/redis/redis.conf --requirepass '@JJ193495.x'
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "@JJ193495.x", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Spring Boot后端服务
+  sky-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sky-server
+    restart: always
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./logs:/app/logs
+      - ./pay:/app/pay  # 支付证书目录
+      - ./sky-server/src/main/resources/application-prod.yml:/app/config/application-prod.yml
+    networks:
+      - sky-network
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - TZ=Asia/Shanghai
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Nginx反向代理服务
+  nginx:
+    image: nginx:alpine
+    container_name: sky-nginx
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d
+      - ./nginx/html:/usr/share/nginx/html
+      - ./nginx/ssl:/etc/nginx/ssl
+      - ./nginx/logs:/var/log/nginx
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+    networks:
+      - sky-network
+    depends_on:
+      - sky-server
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+# 定义网络
+networks:
+  sky-network:
+    driver: bridge
+
+# 定义数据卷
+volumes:
+  mysql_data:
+    driver: local
+  redis_data:
+    driver: local

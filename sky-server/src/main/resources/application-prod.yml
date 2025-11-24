@@ -1,0 +1,54 @@
+sky:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    host: localhost  # 生产环境使用本机地址
+    port: 3306
+    database: sky_take_out
+    username: root
+    password: '@JJ193495.x'
+  alioss:
+    endpoint: oss-cn-beijing.aliyuncs.com
+    access-key-id: your-access-key-id  # 需要替换为实际的值
+    access-key-secret: your-access-key-secret  # 需要替换为实际的值
+    bucket-name: your-bucket-name  # 需要替换为实际的值
+  localstorage:
+    upload-path: /app/upload  # 本地文件上传路径（生产环境）
+    access-url: https://www.cangqion.jtgkw.cn/upload  # 文件访问URL前缀
+  redis:
+    host: localhost  # 生产环境使用本机地址
+    port: 6379
+    password: '@JJ193495.x'
+    database: 10
+  wechat:
+    appid: wxc1c4443b526a1d7b
+    secret: 92ce7fa08f31090edeb50dac9f5be6c5
+    mchid : 1561414331
+    mchSerialNo: 4B3B3DC35414AD50B1B755BAF8DE9CC7CF407606
+    privateKeyFilePath: /app/pay/apiclient_key.pem  # 服务器路径
+    apiV3Key: CZBK51236435wxpay435434323FFDuv3
+    weChatPayCertFilePath: /app/pay/wechatpay_166D96F876F45C7D07CE98952A96EC980368ACFC.pem
+    notifyUrl: https://www.cangqion.jtgkw.cn/api/notify/paySuccess
+    refundNotifyUrl: https://www.cangqion.jtgkw.cn/api/notify/refundSuccess
+  alipay:
+    app-id: ${ALIPAY_APP_ID}
+    private-key: ${ALIPAY_PRIVATE_KEY}
+    alipay-public-key: ${ALIPAY_PUBLIC_KEY}
+    gateway-url: ${ALIPAY_GATEWAY_URL}
+    notify-url: ${ALIPAY_NOTIFY_URL}
+    return-url: ${ALIPAY_RETURN_URL}
+    sign-type: RSA2
+    charset: UTF-8
+    format: json
+  shop:
+    address: 北京市海淀区上地十街10号
+  baidu:
+    ak: your-baidu-ak  # 需要替换为实际的百度地图AK
+
+# Spring Boot 生产环境配置
+spring:
+  # 关闭开发者工具
+  devtools:
+    restart:
+      enabled: false
+    livereload:
+      enabled: false

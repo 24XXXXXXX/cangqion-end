@@ -1,0 +1,55 @@
+sky:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    host: localhost
+    port: 3307
+    database: sky_take_out
+    username: root
+    password: '@JJ193495.x'
+  alioss:
+    endpoint: oss-cn-beijing.aliyuncs.com
+    access-key-id: your-access-key-id
+    access-key-secret: your-access-key-secret
+    bucket-name: your-bucket-name
+  localstorage:
+    upload-path: D:/sky-take-out/upload  # 本地文件上传路径（开发环境）
+    access-url: http://localhost:8080/upload  # 文件访问URL前缀
+  redis:
+    host: localhost
+    port: 6379
+    password: '@JJ193495.x'
+    database: 10
+  wechat:
+    appid: wxc1c4443b526a1d7b
+    secret: 92ce7fa08f31090edeb50dac9f5be6c5
+    mchid : 1561414331
+    mchSerialNo: 4B3B3DC35414AD50B1B755BAF8DE9CC7CF407606
+    privateKeyFilePath: D:\pay\apiclient_key.pem
+    apiV3Key: CZBK51236435wxpay435434323FFDuv3
+    weChatPayCertFilePath: D:\pay\wechatpay_166D96F876F45C7D07CE98952A96EC980368ACFC.pem
+    notifyUrl: https://58869fb.r2.cpolar.top/notify/paySuccess
+    refundNotifyUrl: https://58869fb.r2.cpolar.top/notify/refundSuccess
+  alipay:
+    app-id: 2021006101621579
+    private-key: MIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCFzC4piQ14fCmSvLyxkxY/0e+di+uog6gA5VH+FX127VItmAw111Jpi3Ybb5i/mWQu1pU5UzlGLE1h72Ha9GSBTaJNeobkXjnXzl9qNteV0djbccmVlbylIduN/Zn7Zpv9CtCp5ARWJCAVvAy9kpRE0YYnS5DL0h81PGLI/TdiVSP/ivJJIwFyJ4iwXxenBm41bemrq2W46Yx/Qz1bvX9tIu7LBwxxSCPVw62f/ysstN5gbx64h1U+xxDp3Ud4MIqjGGlyq1IxibKd59U020/Q6XArkMWVcmv7jcLGD2bh/LWWucuokTZPUHYtk6k1Eqz4d6K6z7KZlW0BLfhtx8IJAgMBAAECggEAPAQDbOQqI7JmH4kDhw+4OjZcKio6MeOkd4plxfgzyCXZ59O9HmWQdQF2oAXl2YPfuVbNpuIa3cw/hb+QAFwBvTJqrCBa45MUlSXgDM++0lhH0t9ukeeRr+zJBB8OdANp0w6H3L0H6O/ZaIZqnJpkYZ4uc+/kali9YO7OTOOwdS2eqalEoFWwrsMkwm/I7nVuV8gC81VOXuaMYGRSiPVF+zfwOJykEdlFZWyyBBhqDZGn6pHj7PJhntmMGinZHc7gzb3VmSqV+Biu8ttKime62inBS5YGWql9yzANHhGyMqcD25r0ipJHRJCi1p2TCAjeQeQdtipblKAGZdJmUhvzgQKBgQDOecJl++uFmGXHwWDkZC1mnjh5X5HpyFlAyIQtR74kZbB3VgYjYPU0NzQntwK1iXHFZbWouPpEyfu9NdrtmvRqHsTWVfSEhK6motNGGJB5ofOL+cR7LpuPKKWGIfVErigkBJ/okEFFepE/FjI120rsjR/v+Xv9SMrc+0IUZq2c0QKBgQCl48PF+wqyTNSuXL1l5e9cEZfWPkBBoqaLEVnR5dy5EQbsUY/Kmzgy/XADKhhMhFdZWYaFdzo+I2m9yoMVnqOe5WbelDM1xOcJr48pJZcsCBBKioHlQbeEZt9aB93neF0GPXUWrcRUXEI844/wXxoaqo/ll5rFUly5RG6RO5o/uQKBgQDKM0tA/HglmJz0BliQ0dn0SLYdho4qV92wJ63pefynQD6UX1Ybh3QZ8oXM7thkV3lnSrefx6avfu5c2UTQs5Lv6bnx/LM8o4M2BPbKCnxR4VvUlIDp8Ta995xBwzeiTrtYqn6/DaYeGG3tThtVyq+RAJNqOvRFkue3iQepWvRiQQKBgC1JT3GlxdbE+K6c7Kt7qOtmdh/roJkKcRK36uBNMwNmrZAn9+wkkaQB4elLPZTt7/aZZQrccI70FfLU7RIi26IOGBYdORmtpjDTt25RL8K6dNAUnb9bQGEpwEGQsjh1eFeywVsultE82mxK50mEfNjYxS21RHAnut5s2w5UyhgpAoGBALp4hc+SU8fQ/wNhNFYkUlapYZXloLRi4e7D1u1/uz8pbEcrRgnVCS9mXJZWhF7tIiYPdbJybVw8DBYI/Dju781M2tMJZDF9E0go3Z75zB8Rcd3o0qPJzHBNqTkP97Ekni1va1pkGDXQtWjb/GaT3spr0U/w7QU8hlqQdMSjmtth
+    alipay-public-key: MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAkx1/pnMPOkG6lpF0MZrdliytCAi3uDR2RGbys9yQXQoQ1bE4khu23sr3TT7B5Sy2PutYOdWj8pdVFSXmlE5SFsyE0nRcE57FyoRdhW44e60BdPnCUjO887CP5viJ7ZY7jjBYA20v7WTi+67tdCfw582QVMHax1QnillTMb+MQrWFVyfi19peNiIcl0kQbwkNY+eyycRpp2RYpbCY4vVS+SXAhSi4llcJ2fcxpnED8Y3xhTm5iDuwr8XQpneiYp+/s1q/S3f6BTuqCdxiWtrY69EFhShFpScq/jJU/IBXm3NQCWTh5+M53D34cvbqPv08fTOSGjwa807kWWx6qoTpwwIDAQAB
+    gateway-url: https://openapi-sandbox.dl.alipaydev.com/gateway.do
+    notify-url: https://cb2d1ee.r28.cpolar.top/notify/alipaySuccess
+    return-url: https://cb2d1ee.r28.cpolar.top
+    sign-type: RSA2
+    charset: UTF-8
+    format: json
+
+# Spring Boot DevTools 热更新配置
+spring:
+  devtools:
+    restart:
+      enabled: true  # 启用热重启
+      additional-paths: src/main/java  # 监控的额外路径
+      exclude: WEB-INF/**,static/**,public/**,resources/**,META-INF/maven/**,META-INF/resources/**,resources/**  # 排除不需要重启的路径
+    livereload:
+      enabled: true  # 启用LiveReload，配合浏览器插件可以自动刷新页面
+      port: 35729    # LiveReload服务端口
+    remote:
+      restart:
+        enabled: false  # 禁用远程重启（生产环境安全考虑）
